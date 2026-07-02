@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Meetanshee Gupta - Full Stack Web Developer Portfolio">
+    <title>Meetanshee Gupta | Web Developer</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;1,700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" aria-label="FontAwesome Stylesheet">
+    
+    <style>
+        /* CSS Organization: Variables & Base Styles */
+        :root {
+            --text-main: #2C1E22;
+            --text-light: #5A4A4E;
+            --accent-pink: #E5A4B4;
+            --accent-dark: #B86B7C;
+            --wine-red: #722F37;
+            --glass-bg: rgba(255, 255, 255, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.8);
+            --shadow-soft: 0 10px 30px rgba(229, 164, 180, 0.15);
+            --shadow-hover: 0 20px 40px rgba(229, 164, 180, 0.25);
+            --transition-smooth: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            color: var(--text-main);
+            line-height: 1.65;
+            overflow-x: hidden;
+            /* Slightly softened pink gradient for a premium feel */
+            background: linear-gradient(-45deg, #FFF8FA, #FDE2E4, #FAD2E1, #EAF1EF);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        h1, h2, h3, .nav-logo, .contact-card a {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-main);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Navigation Bar */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(229, 164, 180, 0.3);
+            padding: 15px 0;
+            transition: var(--transition-smooth);
+        }
+
+        .nav-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: white;
+            background-color: var(--wine-red);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(114, 47, 55, 0.25);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-logo:hover {
+            transform: scale(1.08) rotate(-5deg);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-main);
+            font-weight: 500;
+            font-size: 0.95rem;
+            position: relative;
+            transition: color 0.3s ease;
+            padding: 5px 0;
+        }
+
+        /* Subtle active/hover navigation indicator */
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 50%;
+            background-color: var(--accent-dark);
+            transition: width 0.3s ease, left 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--accent-dark);
+        }
+
+        .nav-links a:hover::after,
+        .nav-links a.active::after {
+            width: 100%;
+            left: 0;
+        }
+
+        .nav-links .resume-link {
+            color: var(--wine-red);
+            font-weight: 600;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(25px);
+            animation: fadeInUp 0.8s cubic-bezier(0.165, 0.84, 0.44, 1) forwards;
+        }
+        .delay-1 { animation-delay: 0.15s; }
+        .delay-2 { animation-delay: 0.3s; }
+        .delay-3 { animation-delay: 0.45s; }
+        
+        @keyframes fadeInUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Header / Hero Section */
+        header {
+            text-align: center;
+            padding: 22vh 20px 10vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Elegant Blurred Gradient Blobs replacing Hearts */
+        .static-blobs {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.45;
+            animation: floatBlob 12s ease-in-out infinite alternate;
+        }
+
+        .blob-1 {
+            top: -10%; left: -5%;
+            width: 400px; height: 400px;
+            background: rgba(229, 164, 180, 0.6);
+        }
+
+        .blob-2 {
+            top: 40%; right: -10%;
+            width: 350px; height: 350px;
+            background: rgba(184, 107, 124, 0.3);
+            animation-delay: -4s;
+        }
+
+        .blob-3 {
+            bottom: -15%; left: 15%;
+            width: 450px; height: 450px;
+            background: rgba(250, 210, 225, 0.7);
+            animation-delay: -8s;
+        }
+
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(30px, 40px) scale(1.1); }
+        }
+        
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: top center;
+            border: 3px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 10px 30px rgba(229, 164, 180, 0.4);
+            margin-bottom: 22px;
+            transition: transform 0.4s ease;
+        }
+
+        .profile-pic:hover {
+            transform: scale(1.03);
+        }
+
+        header h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 8px;
+            background: linear-gradient(to right, #B86B7C, #E5A4B4);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+        }
+
+        header h2.tagline {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            color: var(--wine-red);
+            font-weight: 500;
+            margin-bottom: 22px;
+        }
+
+        header p.subtitle {
+            font-size: clamp(1rem, 2vw, 1.1rem);
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 35px;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .contact-links a {
+            text-decoration: none;
+            color: white;
+            background-color: var(--accent-dark);
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+            box-shadow: 0 6px 15px rgba(184, 107, 124, 0.25);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-links a:hover {
+            background-color: var(--text-main);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 25px rgba(44, 30, 34, 0.25);
+        }
+
+        /* Sections */
+        section { padding: 80px 0 40px; }
+
+        section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        section h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--accent-pink);
+            margin: 18px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Glassmorphism Box */
+        .glass-box {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 45px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* About & Skills */
+        .about-text p {
+            margin-bottom: 18px;
+            font-size: 1.05rem;
+            color: var(--text-light);
+            text-align: justify;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 28px;
+            margin-top: 35px;
+        }
+
+        .feature-card h4 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            color: var(--accent-dark);
+            margin-bottom: 10px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            max-width: 850px;
+            margin: 45px auto 0;
+        }
+
+        .skill-badge {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            padding: 10px 24px;
+            border-radius: 30px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: var(--transition-smooth);
+            color: var(--text-light);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+        }
+
+        .skill-badge:hover {
+            transform: translateY(-3px) scale(1.02);
+            color: var(--wine-red);
+            border-color: var(--accent-pink);
+            box-shadow: 0 6px 15px rgba(229, 164, 180, 0.2);
+        }
+
+        /* Projects Grid */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid var(--glass-border);
+            padding: 35px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-hover);
+            background: rgba(255, 255, 255, 0.85);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+            color: var(--accent-dark);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card p {
+            font-size: 0.98rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background-color: rgba(229, 164, 180, 0.15);
+            color: var(--accent-dark);
+            font-size: 0.85rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* Feature List for NirmalPath */
+        .project-features {
+            list-style: none;
+            margin-bottom: 25px;
+            flex-grow: 1;
+        }
+
+        .project-features li {
+            font-size: 0.92rem;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .project-features li i {
+            color: var(--accent-dark);
+            font-size: 0.85rem;
+        }
+
+        /* Project Action Links */
+        .project-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .project-links a {
+            text-decoration: none;
+            color: var(--wine-red);
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: var(--transition-smooth);
+        }
+
+        .project-links a:hover {
+            color: var(--text-main);
+            transform: translateY(-2px);
+        }
+
+        .dev-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #FFF0F3;
+            color: #C97A8C;
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            border: 1px dashed #E5A4B4;
+            margin-bottom: 5px;
+        }
+
+        /* Detailed Contact Section */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+        }
+        
+        .contact-card {
+            padding: 28px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            transition: var(--transition-smooth);
+        }
+
+        .contact-card:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .contact-card a {
+            font-size: 1.4rem;
+            color: var(--wine-red);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .contact-card a:hover {
+            color: var(--text-main);
+        }
+
+        .contact-card p {
+            font-size: 0.98rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 50px 20px 40px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            nav { padding: 12px 0; }
+            .nav-container { flex-direction: column; gap: 12px; justify-content: center; }
+            .nav-links { gap: 15px; flex-wrap: wrap; justify-content: center; }
+            .nav-links a { font-size: 0.9rem; }
+            
+            header { padding: 25vh 20px 8vh; }
+            
+            section { padding: 60px 0 30px; }
+            .glass-box { padding: 30px; }
+            .card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Navigation -->
+    <nav>
+        <div class="nav-container">
+            <!-- Circular Initial Logo -->
+            <a href="#" class="nav-logo" aria-label="Go to Top">MG</a>
+            
+            <div class="nav-links">
+                <a href="#about" class="nav-item">About</a>
+                <a href="#projects" class="nav-item">Projects</a>
+                <a href="#contact" class="nav-item">Contact</a>
+                <a href="Meetanshee_Gupta_Resume.pdf" target="_blank" rel="noopener noreferrer" class="resume-link" aria-label="View Resume">Resume</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="fade-in">
+        <!-- Elegant Background Blobs replacing Hearts -->
+        <div class="static-blobs" aria-hidden="true">
+            <div class="blob blob-1"></div>
+            <div class="blob blob-2"></div>
+            <div class="blob blob-3"></div>
+        </div>
+
+        <div class="container">
+            <!-- Profile Picture -->
+            <img src="profile.jpg" alt="Meetanshee Gupta, Full Stack Web Developer" class="profile-pic">
+            
+            <h1>Meetanshee Gupta</h1>
+            <h2 class="tagline">Full Stack Web Developer | Building Responsive & Scalable Web Applications</h2>
+            <p class="subtitle">I build clean user interfaces, develop robust backends, and merge logic with beautiful design to create web applications that users love to interact with.</p>
+            
+            <div class="contact-links">
+                <a href="Meetanshee_Gupta_Resume.pdf" target="_blank" rel="noopener noreferrer" download aria-label="Download Resume"><i class="fa-solid fa-file-pdf"></i> Resume</a>
+                <a href="https://github.com/Meetanshee" target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub Profile"><i class="fa-brands fa-github"></i> GitHub</a>
+                <a href="https://leetcode.com/u/Meetanshee/" target="_blank" rel="noopener noreferrer" aria-label="Visit LeetCode Profile"><i class="fa-solid fa-code"></i> LeetCode</a>
+                <a href="https://www.linkedin.com/in/meetanshee-gupta-884879330/" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn Profile"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section id="about" class="fade-in delay-1" aria-labelledby="about-heading">
+            <h2 id="about-heading">About Me</h2>
+            <div class="glass-box">
+                <div class="about-text">
+                    <p>I am Meetanshee Gupta, a Computer Science Engineering student focused on transforming creative ideas into clear, functional, and visually appealing digital experiences. I work with HTML, CSS, JavaScript, Node.js, and Express.js to build intuitive user interfaces and robust backends, ensuring every web application is both engaging and highly usable.</p>
+                    <p>My development approach combines technical precision with aesthetic storytelling. I focus on establishing a solid structural foundation, implementing responsive styling, and building interactive features that prioritize usability and practical problem-solving.</p>
+                </div>
+
+                <div class="feature-grid">
+                    <div class="feature-card">
+                        <h4><i class="fa-solid fa-palette" aria-hidden="true"></i> Aesthetic UI Design</h4>
+                        <p>Crafting beautiful, feminine, and highly responsive frontend interfaces by focusing on color theory, clean layouts, and intuitive user experiences.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4><i class="fa-solid fa-server" aria-hidden="true"></i> Web Development</h4>
+                        <p>Building reliable web applications using Node.js and Express.js, seamlessly connecting beautifully designed frontends to structured backends.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Problem Solving</h4>
+                        <p>Applying strong logical thinking and programming fundamentals (C++) to build interactive features, mini-games, and practical digital solutions.</p>
+                    </div>
+                    <div class="feature-card">
+                        <h4><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Continuous Growth</h4>
+                        <p>Actively expanding my technical toolkit by learning React.js, PostgreSQL, and REST APIs to build even more dynamic applications.</p>
+                    </div>
+                </div>
+
+                <div class="skills-container" aria-label="Technical Skills">
+                    <div class="skill-badge">HTML5 & CSS3</div>
+                    <div class="skill-badge">JavaScript</div>
+                    <div class="skill-badge">Node.js</div>
+                    <div class="skill-badge">Express.js</div>
+                    <div class="skill-badge">C++ Fundamentals</div>
+                    <div class="skill-badge">React.js (Learning)</div>
+                    <div class="skill-badge">PostgreSQL (Learning)</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class="fade-in delay-2" aria-labelledby="projects-heading">
+            <h2 id="projects-heading">Featured Projects</h2>
+            <div class="grid">
+                
+                <!-- Major Project -->
+                <div class="card">
+                    <h3>NirmalPath</h3>
+                    <div class="tags" aria-label="Technologies used">
+                        <span class="tag">Node.js</span>
+                        <span class="tag">Express.js</span>
+                        <span class="tag">Full Stack</span>
+                    </div>
+                    <p>A smart waste segregation and management system designed to encourage proper waste disposal.</p>
+                    <ul class="project-features">
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> QR-based Waste Tracking</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Reward Points</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> User Authentication</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Dashboard</li>
+                        <li><i class="fa-solid fa-check" aria-hidden="true"></i> Smart Waste Management</li>
+                    </ul>
+                    <div class="project-links">
+                        <span class="dev-badge"><i class="fa-solid fa-code-pull-request" aria-hidden="true"></i> In Development</span>
+                        <a href="#" target="_blank" rel="noopener noreferrer" aria-label="View NirmalPath GitHub Repository (Coming Soon)"><i class="fa-brands fa-github"></i> GitHub</a>
+                    </div>
+                </div>
+
+                <!-- Aesthetic Webpages -->
+                <div class="card">
+                    <h3>Aesthetic UI Collection</h3>
+                    <div class="tags" aria-label="Technologies used">
+                        <span class="tag">HTML/CSS</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Design</span>
+                    </div>
+                    <p>A curated collection of highly visual, feminine frontend components showcasing my focus on aesthetic and engaging UI design.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/Meetanshee" target="_blank" rel="noopener noreferrer" aria-label="View UI Collection Code on GitHub"><i class="fa-brands fa-github"></i> GitHub</a>
+                        <a href="https://meetanshee.github.io/cat-login-form/" target="_blank" rel="noopener noreferrer" aria-label="Live Demo for Login UI"><i class="fa-solid fa-arrow-up-right-from-square"></i> Login UI</a>
+                        <a href="https://meetanshee.github.io/Weather-App/" target="_blank" rel="noopener noreferrer" aria-label="Live Demo for Weather App"><i class="fa-solid fa-arrow-up-right-from-square"></i> Weather</a>
+                        <a href="https://meetanshee.github.io/digital-clock/" target="_blank" rel="noopener noreferrer" aria-label="Live Demo for Digital Clock"><i class="fa-solid fa-arrow-up-right-from-square"></i> Clock</a>
+                    </div>
+                </div>
+
+                <!-- Interactive Apps -->
+                <div class="card">
+                    <h3>Interactive Web Mini-Apps</h3>
+                    <div class="tags" aria-label="Technologies used">
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Logic</span>
+                    </div>
+                    <p>A logic-based browser game developed to test memory and sequential pattern recognition through color and sound cues.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/Meetanshee/Simon-Game" target="_blank" rel="noopener noreferrer" aria-label="View Simon Game Code on GitHub"><i class="fa-brands fa-github"></i> GitHub</a>
+                        <a href="https://meetanshee.github.io/Simon-Game/" target="_blank" rel="noopener noreferrer" aria-label="Live Demo for Simon Game"><i class="fa-solid fa-arrow-up-right-from-square"></i> Play Simon Game</a>
+                    </div>
+                </div>
+
+                <!-- Client / Other Projects -->
+                <div class="card">
+                    <h3>Web Design & Freelance</h3>
+                    <div class="tags" aria-label="Technologies used">
+                        <span class="tag">Web Design</span>
+                        <span class="tag">Responsive UI</span>
+                    </div>
+                    <p>Designed a beautiful static music player interface and developed a personalized, responsive professional portfolio website for a peer.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/Meetanshee" target="_blank" rel="noopener noreferrer" aria-label="View Web Design Code on GitHub"><i class="fa-brands fa-github"></i> GitHub</a>
+                        <a href="https://meetanshee.github.io/Music-Website/" target="_blank" rel="noopener noreferrer" aria-label="Live Demo for Music Website"><i class="fa-solid fa-arrow-up-right-from-square"></i> Music UI</a>
+                        <a href="https://meetanshee.github.io/Ansh-Portfolio/" target="_blank" rel="noopener noreferrer" aria-label="Live Demo for Client Portfolio"><i class="fa-solid fa-arrow-up-right-from-square"></i> Client Portfolio</a>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Detailed Contact Section -->
+        <section id="contact" class="fade-in delay-3" aria-labelledby="contact-heading">
+            <h2 id="contact-heading">Socials & Contact</h2>
+            <div class="glass-box">
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <a href="https://github.com/Meetanshee" target="_blank" rel="noopener noreferrer" aria-label="Visit GitHub Profile"><i class="fa-brands fa-github"></i> GitHub</a>
+                        <p>Explore my frontend components, mini-games, and full-stack web development repositories.</p>
+                    </div>
+                    <div class="contact-card">
+                        <a href="https://leetcode.com/u/Meetanshee/" target="_blank" rel="noopener noreferrer" aria-label="Visit LeetCode Profile"><i class="fa-solid fa-code"></i> LeetCode</a>
+                        <p>View my coding practice, logic building, and problem-solving progress in programming.</p>
+                    </div>
+                    <div class="contact-card">
+                        <a href="https://www.linkedin.com/in/meetanshee-gupta-884879330/" target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn Profile"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+                        <p>Connect with me for web development internships, collaborations, and professional networking.</p>
+                    </div>
+                    <div class="contact-card">
+                        <a href="mailto:mitanshi.pari@gmail.com" aria-label="Send an Email"><i class="fa-solid fa-envelope"></i> Email</a>
+                        <p>Drop a message directly to my inbox to discuss opportunities or technical projects.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 Meetanshee Gupta | Crafted with Elegance & Code.</p>
+    </footer>
+
+    <!-- Minimal script for active navigation state on scroll -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-item');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '-20% 0px -60% 0px',
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        navLinks.forEach(link => {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href').substring(1) === entry.target.id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => observer.observe(section));
+        });
+    </script>
+</body>
+</html>
